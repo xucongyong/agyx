@@ -1,0 +1,161 @@
+diff --git a/README.md b/README.md
+index 5ed3d5e..8395c88 100644
+--- a/README.md
++++ b/README.md
+@@ -38,6 +38,7 @@ agyx profile usage                 # quota for the default profile
+ agyx profile usage personal        # quota for one profile
+ agyx profile usage --all --json    # every profile's quota, in parallel, as JSON
+ agyx profile current               # which profile a launch would use
++agyx profile rename personal me    # rename a profile in place, keeping its login (alias: mv)
+ agyx profile remove personal       # move a profile to the Trash (alias: rm)
+ 
+ agyx                               # launch default profile
+diff --git a/README.zh-CN.md b/README.zh-CN.md
+index abf9c3e..0d26ae8 100644
+--- a/README.zh-CN.md
++++ b/README.zh-CN.md
+@@ -37,6 +37,7 @@ agyx profile usage                 # 查看默认 profile 的用量额度
+ agyx profile usage personal        # 查看指定 profile 的用量额度
+ agyx profile usage --all --json    # 并行查询所有 profile 的额度，输出 JSON
+ agyx profile current               # 查看启动时会用哪个 profile
++agyx profile rename personal me    # 原地重命名 profile，保留登录状态（别名：mv）
+ agyx profile remove personal       # 将指定 profile 移入废纸篓（别名：rm）
+ 
+ agyx                               # 启动默认 profile
+diff --git a/bin/agyx b/bin/agyx
+index c373f61..61525c5 100755
+--- a/bin/agyx
++++ b/bin/agyx
+@@ -6,6 +6,7 @@ die() { echo "agyx: $*" >&2; exit 1; }
+ 
+ usage="usage: agyx [--profile NAME] [agy args...]   launch agy as a profile
+        agyx profile login NAME        create profile NAME and sign in (needs a terminal)
++       agyx profile rename OLD NEW    rename a profile in place (alias: mv)
+        agyx profile remove NAME       move profile NAME to the Trash (alias: rm)
+        agyx profile default [NAME]    show or set the default profile
+        agyx profile current           the profile a launch would use, and why
+@@ -13,7 +14,7 @@ usage="usage: agyx [--profile NAME] [agy args...]   launch agy as a profile
+        agyx profile usage [NAME|--all] show quota (default profile if omitted)
+        agyx doctor                    check the installation
+        agyx uninstall                 remove agyx's data and configuration
+-       --json   machine-readable output (profile default|current|list|usage|remove, doctor)
++       --json   machine-readable output (profile default|current|list|usage|remove|rename, doctor)
+        --yes    answer yes to confirmations (same as AGYX_ASSUME_YES=1)
+        exit: 0 ok, 1 error, 2 usage, 3 not set up / no profile, 4 not logged in, 5 needs a human
+        any other arguments go to agy; agy's own help: agyx --profile NAME --help
+@@ -114,6 +115,11 @@ help_for() {
+     login) echo "usage: agyx profile login NAME
+ Create profile NAME and run agy's own sign-in (browser). A person must do this step.
+ exit: 0 signed in, 2 bad name, 5 no terminal" ;;
++    rename|mv) echo "usage: agyx profile rename OLD NEW [--json]
++Rename a profile in place; its login, settings and logs move with it (alias: mv).
++Refuses while agy is still running in that profile.
++json: {\"renamed\":\"old\",\"to\":\"new\",\"default\":\"new\"}
++exit: 0 renamed, 1 error or busy, 2 bad name, 3 not set up / no such profile" ;;
+     remove|rm) echo "usage: agyx profile remove NAME [--yes] [--json]
+ Move profile NAME to the Trash (alias: rm). Asks first; without a terminal needs --yes.
+ json: {\"removed\":\"personal\",\"default\":\"work\"}
+@@ -300,6 +306,30 @@ case $cmd in
+         [ "$json" = 0 ] || printf ']\n'
+         exit "$rc"
+         ;;
++      rename|mv)
++        [ $# -eq 2 ] || bad "profile rename needs exactly two names: OLD NEW"
++        oldname=$1 newname=$2
++        need "$oldname"; need "$newname"
++        [ -d "$AGYX_DATA" ] || notyet
++        exists "$oldname"
++        [ "$oldname" != "$newname" ] || die "profile is already named '$newname'; nothing was renamed"
++        if [ -e "$AGYX_DATA/profiles/$newname" ] || [ -L "$AGYX_DATA/profiles/$newname" ]; then
++          fail 1 profile_exists "profile '$newname' already exists" "agyx profile list (or pick another name)"
++        fi
++        pids=$(agyx_profile_pids "$AGYX_DATA/profiles/$oldname/antigravity-cli")
++        if [ -n "$pids" ]; then
++          fail 1 profile_busy "agy is still running in profile '$oldname' (PIDs: ${pids% }). Close it first; nothing was renamed"
++        fi
++        d=$(dflt)
++        mv "$AGYX_DATA/profiles/$oldname" "$AGYX_DATA/profiles/$newname" || die "could not move $AGYX_DATA/profiles/$oldname to $AGYX_DATA/profiles/$newname; nothing was renamed"
++        if [ "$oldname" = "$d" ]; then
++          printf '%s\n' "$newname" > "$AGYX_DATA/default" || die "profile renamed to '$newname' but $AGYX_DATA/default could not be updated; fix it with: agyx profile default $newname"
++          echo "agyx: '$newname' is now the default profile" >&2
++        fi
++        [ "${AGYX_PROFILE-}" != "$oldname" ] || echo "agyx: AGYX_PROFILE is still '$oldname'; set it to '$newname'" >&2
++        echo "agyx: renamed profile '$oldname' to '$newname' ($(status "$newname"))" >&2
++        [ "$json" != 1 ] || printf '{"renamed":%s,"to":%s,"default":%s}\n' "$(jstr "$oldname")" "$(jstr "$newname")" "$(jstr "$(dflt)")"
++        ;;
+       remove|rm)
+         [ $# -eq 1 ] || bad "profile remove needs exactly one profile name"
+         pname=$1
+@@ -342,7 +372,7 @@ case $cmd in
+         echo "agyx: removed profile '$pname' (moved to the Trash: $(agyx_tilde "$trash"))" >&2
+         [ "$json" != 1 ] || printf '{"removed":%s,"default":%s}\n' "$(jstr "$pname")" "$(jstr "$(dflt)")"
+         ;;
+-      *) bad "profile needs a subcommand: list | current | login NAME | remove NAME | default [NAME] | usage [NAME|--all]" ;;
++      *) bad "profile needs a subcommand: list | current | login NAME | rename OLD NEW | remove NAME | default [NAME] | usage [NAME|--all]" ;;
+     esac
+     ;;
+   uninstall)
+diff --git a/test/run.sh b/test/run.sh
+index 46b700d..b77eb68 100755
+--- a/test/run.sh
++++ b/test/run.sh
+@@ -1036,6 +1036,49 @@ suite_fastpath_and_remove() {
+   eq remove-shared-untouched history "$(cat "$shared/history.jsonl")"
+ }
+ 
++suite_rename() {
++  # agyx profile rename (and mv alias): in-place move, default rewrite, guards, JSON.
++  rdata=$S/rename-data
++  mkdir -p "$rdata/profiles/alpha/antigravity-cli/log" "$rdata/profiles/beta/antigravity-cli/log"
++  printf 'alpha\n' > "$rdata/default"
++  printf 'logdata\n' > "$rdata/profiles/alpha/antigravity-cli/log/cli-native.log"
++  printf 'logdata\n' > "$rdata/profiles/beta/antigravity-cli/log/cli-native.log"
++  eq rename-help 1 "$(ax profile rename --help | grep -c '^usage: agyx profile rename')"
++  eq rename-mv-help 1 "$(ax profile mv --help | grep -c '^usage: agyx profile rename')"
++  eq rename-missing-arg-code 2 "$(AGYX_DATA_DIR=$rdata ax profile rename alpha >/dev/null 2>&1; echo $?)"
++  eq rename-bad-name-code 2 "$(AGYX_DATA_DIR=$rdata ax profile rename alpha BAD >/dev/null 2>&1; echo $?)"
++  eq rename-reserved-name-code 2 "$(AGYX_DATA_DIR=$rdata ax profile rename alpha doctor >/dev/null 2>&1; echo $?)"
++  eq rename-uninit-code 3 "$(AGYX_DATA_DIR="$S/rename-uninit" ax profile rename alpha beta >/dev/null 2>&1; echo $?)"
++  eq rename-uninit-no-dir absent "$([ -e "$S/rename-uninit" ] && echo present || echo absent)"
++  eq rename-absent-code 3 "$(AGYX_DATA_DIR=$rdata ax profile rename absent beta >/dev/null 2>&1; echo $?)"
++  eq rename-absent-json-code no_such_profile "$(AGYX_DATA_DIR=$rdata ax profile rename absent beta --json 2>/dev/null | sed -n 's/.*"code":"\([a-z_]*\)".*/\1/p')"
++  eq rename-exists-code 1 "$(AGYX_DATA_DIR=$rdata ax profile rename alpha beta >/dev/null 2>&1; echo $?)"
++  eq rename-exists-json-code profile_exists "$(AGYX_DATA_DIR=$rdata ax profile rename alpha beta --json 2>/dev/null | sed -n 's/.*"code":"\([a-z_]*\)".*/\1/p')"
++  eq rename-exists-intact present "$([ -d "$rdata/profiles/alpha" ] && echo present || echo absent)"
++  eq rename-same-code 1 "$(AGYX_DATA_DIR=$rdata ax profile rename alpha alpha >/dev/null 2>&1; echo $?)"
++  # Rename the default profile: the directory and its private files move, default is rewritten.
++  out=$(AGYX_DATA_DIR=$rdata ax profile rename alpha renamed --json 2>"$S/rn-err"); rc=$?
++  eq rename-default-code 0 "$rc"
++  eq rename-default-json '{"renamed":"alpha","to":"renamed","default":"renamed"}' "$out"
++  eq rename-default-dir-gone absent "$([ -d "$rdata/profiles/alpha" ] && echo present || echo absent)"
++  eq rename-default-dir-new present "$([ -d "$rdata/profiles/renamed/antigravity-cli" ] && echo present || echo absent)"
++  eq rename-default-private-moved present "$([ -f "$rdata/profiles/renamed/antigravity-cli/log/cli-native.log" ] && echo present || echo absent)"
++  eq rename-default-file renamed "$(cat "$rdata/default")"
++  # Rename a non-default profile through the mv alias: default untouched, stdout empty without --json.
++  out=$(AGYX_DATA_DIR=$rdata ax profile mv beta gamma 2>"$S/rn-err"); rc=$?
++  eq rename-nondefault-code 0 "$rc"
++  eq rename-nondefault-stdout-empty '' "$out"
++  eq rename-nondefault-default-kept renamed "$(cat "$rdata/default")"
++  eq rename-nondefault-dir present "$([ -d "$rdata/profiles/gamma/antigravity-cli" ] && echo present || echo absent)"
++  # A running profile is refused and left in place.
++  "$T/writer with spaces" "$S/rn-ready" "$rdata/profiles/gamma/antigravity-cli/log/cli-native.log" & rn_writer=$!
++  i=0; while [ ! -f "$S/rn-ready" ] && [ "$i" -lt 50 ]; do sleep 0.1; i=$((i + 1)); done
++  eq rename-busy-code 1 "$(AGYX_DATA_DIR=$rdata ax profile rename gamma delta >/dev/null 2>"$S/rn-err"; echo $?)"
++  eq rename-busy-json-code profile_busy "$(AGYX_DATA_DIR=$rdata ax profile rename gamma delta --json 2>/dev/null | sed -n 's/.*"code":"\([a-z_]*\)".*/\1/p')"
++  eq rename-busy-intact present "$([ -d "$rdata/profiles/gamma" ] && echo present || echo absent)"
++  kill "$rn_writer"; wait "$rn_writer" 2>/dev/null
++}
++
+ total_pass=0 total_fail=0
+ run_suite() {
+   _sn=$1
+@@ -1072,7 +1115,8 @@ for _suite in \
+   suite_login_and_doctor \
+   suite_shared_repair \
+   suite_gate_and_uninstall \
+-  suite_fastpath_and_remove
++  suite_fastpath_and_remove \
++  suite_rename
+ do
+   run_suite "$_suite"
+ done
