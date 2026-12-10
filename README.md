@@ -10,21 +10,30 @@ POSIX `sh`, zero runtime dependencies.
 
 ## Install
 
-Install [the official `agy`](https://antigravity.google/docs/cli/overview) (`>= 1.5.16`) first, then install `agyx`:
+Install [the official `agy`](https://antigravity.google/docs/cli/overview) (`>= 1.5.16`) first, then clone this repository and run the installer:
 
 ```sh
+# 1. Install official agy (>= 1.5.16)
 curl -fsSL https://antigravity.google/cli/install.sh | bash
-curl -fsSL https://raw.githubusercontent.com/iamdin/agyx/main/scripts/install.sh | sh
+
+# 2. Download this repository and install agyx
+git clone https://github.com/xucongyong/agyx.git
+cd agyx
+sh scripts/install.sh
 ```
 
-The installer downloads the latest stable release, puts `bin/` + `runtime/` in `~/.local/lib/agyx`, and links `~/.local/bin/agyx` (add that dir to `PATH` if needed; agyx never edits shell startup files). Re-run the same `curl ... | sh` command anytime to upgrade `agyx` in place (`~/.local/share/agyx` profile data is never touched; `agyx update` passes straight through to `agy update`).
-
-macOS with Homebrew instead:
+The installer copies `bin/` and `runtime/` into `~/.local/lib/agyx` and symlinks `~/.local/bin/agyx` (add `~/.local/bin` to your `PATH` if it is not already there; agyx never edits shell startup files). To install the symlink into a custom directory (for example `~/.bin`), run:
 
 ```sh
-brew tap iamdin/tap
-brew trust iamdin/tap
-brew install agyx                  # upgrade later with: brew upgrade agyx
+sh scripts/install.sh --bin-dir "$HOME/.bin"
+```
+
+To upgrade later, pull the latest commits and re-run the installer (`~/.local/share/agyx` profile data is never touched; `agyx update` passes straight through to `agy update`):
+
+```sh
+cd agyx
+git pull
+sh scripts/install.sh
 ```
 
 ## Usage
@@ -42,17 +51,30 @@ agyx profile rename personal me    # rename a profile in place, keeping its logi
 agyx profile remove personal       # move a profile to the Trash (alias: rm)
 
 agyx                               # launch the profile with the most 5-hour quota left
-AGYX_AUTO=0 agyx                   # turn that off: launch the default profile
+agyx -y                            # launch with --dangerously-skip-permissions (alias: --yolo)
+agyx -y -c                         # continue the latest conversation with --dangerously-skip-permissions
+agyx --profile work -y -c          # specific profile + skip permissions (-y can also come before --profile)
+AGYX_AUTO=0 agyx                   # turn off auto-selection: launch the default profile
 agyx --profile personal -p "hi"    # launch a specific profile
 agyx --profile work -c             # continue the latest conversation
 agyx --profile work -r <id>        # resume a specific conversation
 AGYX_PROFILE=work agyx models      # select profile via environment variable
 
+agyx -h                            # show agyx help (including auto-selection and -y/--yolo)
 agyx doctor                        # check installation, permissions, and links
 agyx uninstall                     # move agyx data to Trash and uninstall
 ```
 
-Profile precedence: leading `--profile NAME` > `AGYX_PROFILE` > automatic (most 5-hour quota) > default. Profile names match `[a-z][a-z0-9_-]{0,31}` (`profile`, `doctor`, and `uninstall` are reserved). Any other arguments pass straight through to `agy`. `agyx profile usage` runs agy's `/usage`.
+Profile precedence: leading `--profile NAME` > `AGYX_PROFILE` > automatic (most 5-hour quota) > default. Profile names match `[a-z][a-z0-9_-]{0,31}` (`profile`, `doctor`, and `uninstall` are reserved). Leading `-y` / `--yolo` expands to `agy`'s `--dangerously-skip-permissions`. Any other arguments pass straight through to `agy`. `agyx profile usage` runs agy's `/usage`.
+
+### Skip-permissions shorthand (`-y` / `--yolo`)
+
+To avoid typing `--dangerously-skip-permissions` on every launch (without modifying the official `agy` binary), pass leading `-y` or `--yolo`:
+
+- `agyx -y`, `agyx -y -c`, `agyx --yolo -c`, `agyx --profile work -y -c`, and `agyx -y --profile work -c` all expand to `--dangerously-skip-permissions` before the remaining `agy` arguments;
+- automatically deduplicated if `--dangerously-skip-permissions` is also present;
+- only recognized as a leading launch flag — anything after `--` or another `agy` flag (e.g. `agyx -p "-y"`, `agyx -- -y`) is passed through verbatim;
+- does not conflict with `-y` (`--yes`) on management commands such as `agyx profile remove NAME -y` or `agyx uninstall -y`.
 
 ### Automatic quota selection
 

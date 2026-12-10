@@ -275,6 +275,21 @@ suite_discovery_and_args() {
   done
   out=$(launch --profile work -- 'hello world' '' --profile personal -- x)
   eq argv 'ARG=hello world|ARG=|ARG=--profile|ARG=personal|ARG=--|ARG=x|' "$(printf '%s\n' "$out" | grep '^ARG=' | tail -n 6 | tr '\n' '|')"
+  # Leading -y / --yolo shorthand expands to --dangerously-skip-permissions (never after -- or agy flags).
+  out=$(ax -y -c)
+  eq yolo-short 'ARG=--dangerously-skip-permissions|ARG=-c|' "$(printf '%s\n' "$out" | grep '^ARG=' | tail -n 2 | tr '\n' '|')"
+  out=$(ax --yolo -c)
+  eq yolo-long 'ARG=--dangerously-skip-permissions|ARG=-c|' "$(printf '%s\n' "$out" | grep '^ARG=' | tail -n 2 | tr '\n' '|')"
+  out=$(launch --profile personal -y -c)
+  eq yolo-after-profile 'personal|ARG=--dangerously-skip-permissions|ARG=-c|' "$(printf '%s\n' "$out" | sed -n 's/^PROFILE=//p')|$(printf '%s\n' "$out" | grep '^ARG=' | tail -n 2 | tr '\n' '|')"
+  out=$(launch -y --profile personal -c)
+  eq yolo-before-profile 'personal|ARG=--dangerously-skip-permissions|ARG=-c|' "$(printf '%s\n' "$out" | sed -n 's/^PROFILE=//p')|$(printf '%s\n' "$out" | grep '^ARG=' | tail -n 2 | tr '\n' '|')"
+  out=$(launch -y --yolo --dangerously-skip-permissions -c)
+  eq yolo-dedup 1 "$(printf '%s\n' "$out" | grep -Fc 'ARG=--dangerously-skip-permissions')"
+  out=$(launch --profile work -- -y)
+  eq yolo-after-ddash 'ARG=-y|' "$(printf '%s\n' "$out" | grep '^ARG=' | tail -n 1 | tr '\n' '|')"
+  out=$(launch -p -y)
+  eq yolo-after-agy-flag 'ARG=-p|ARG=-y|' "$(printf '%s\n' "$out" | grep '^ARG=' | tail -n 2 | tr '\n' '|')"
   eq own-log 1 "$(launch --log-file "$S/own.log" | grep -c '^ARG=--log-file$')"
   err override-app launch --app_data_dir=elsewhere
   err override-gemini launch --gemini_dir /elsewhere

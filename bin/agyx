@@ -4,7 +4,7 @@
 # through the shim. There is no setup step: everything else is automatic. See README.md.
 die() { echo "agyx: $*" >&2; exit 1; }
 
-usage="usage: agyx [--profile NAME] [agy args...]   launch agy as a profile
+usage="usage: agyx [--profile NAME] [-y|--yolo] [agy args...]   launch agy as a profile
        agyx profile login NAME        create profile NAME and sign in (needs a terminal)
        agyx profile rename OLD NEW    rename a profile in place (alias: mv)
        agyx profile remove NAME       move profile NAME to the Trash (alias: rm)
@@ -14,8 +14,11 @@ usage="usage: agyx [--profile NAME] [agy args...]   launch agy as a profile
        agyx profile usage [NAME|--all] show quota (default profile if omitted)
        agyx doctor                    check the installation
        agyx uninstall                 remove agyx's data and configuration
+       agyx -h | --help | --version   show this help or version
+       -y, --yolo   leading launch flag: shorthand for agy's --dangerously-skip-permissions
+                    (e.g. agyx -y -c, agyx --profile work -y -c; ignored after -- or agy flags)
        --json   machine-readable output (profile default|current|list|usage|remove|rename, doctor)
-       --yes    answer yes to confirmations (same as AGYX_ASSUME_YES=1)
+       --yes    answer yes to confirmations on management commands (same as AGYX_ASSUME_YES=1)
        exit: 0 ok, 1 error, 2 usage, 3 not set up / no profile, 4 not logged in, 5 needs a human
        auto: without --profile or AGYX_PROFILE, the profile with the most Gemini 5-hour quota
              left is used (one usage --all query first); AGYX_AUTO=0 launches the default instead

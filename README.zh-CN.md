@@ -10,20 +10,30 @@
 
 ## 安装
 
-先安装[官方 `agy`](https://antigravity.google/docs/cli/overview)（`>= 1.5.16`），再安装 `agyx`：
+先安装[官方 `agy`](https://antigravity.google/docs/cli/overview)（`>= 1.5.16`），再下载本仓库并执行安装脚本：
 
 ```sh
+# 1. 安装官方 agy（>= 1.5.16）
 curl -fsSL https://antigravity.google/cli/install.sh | bash
-curl -fsSL https://raw.githubusercontent.com/iamdin/agyx/main/scripts/install.sh | sh
+
+# 2. 下载本仓库并安装 agyx
+git clone https://github.com/xucongyong/agyx.git
+cd agyx
+sh scripts/install.sh
 ```
 
-安装脚本默认下载最新正式版，把 `bin/` 与 `runtime/` 放到 `~/.local/lib/agyx`，并链接 `~/.local/bin/agyx`（若不在 `PATH` 里请自行加入；agyx 从不改 Shell 启动文件）。日后重新运行同一条 `curl ... | sh` 命令即可原地升级 `agyx`（绝不触碰 `~/.local/share/agyx` 账号数据；`agyx update` 会原样透传为 `agy update`）。
-macOS 也可用 Homebrew：
+安装脚本会把 `bin/` 与 `runtime/` 复制到 `~/.local/lib/agyx`，并创建软链接 `~/.local/bin/agyx`（若 `~/.local/bin` 不在 `PATH` 里请自行加入；agyx 从不修改 Shell 启动文件）。如果想把命令链接到自定义目录（例如 `~/.bin`），可运行：
 
 ```sh
-brew tap iamdin/tap
-brew trust iamdin/tap
-brew install agyx                  # 日后升级运行：brew upgrade agyx
+sh scripts/install.sh --bin-dir "$HOME/.bin"
+```
+
+日后升级只需拉取最新代码并重新执行安装脚本即可（绝不触碰 `~/.local/share/agyx` 账号数据；`agyx update` 会原样透传为 `agy update`）：
+
+```sh
+cd agyx
+git pull
+sh scripts/install.sh
 ```
 
 ## 使用
@@ -41,17 +51,30 @@ agyx profile rename personal me    # 原地重命名 profile，保留登录状�
 agyx profile remove personal       # 将指定 profile 移入废纸篓（别名：rm）
 
 agyx                               # 启动 5 小时额度最多的 profile（自动）
+agyx -y                            # 自动选号并带 --dangerously-skip-permissions（别名：--yolo）
+agyx -y -c                         # 恢复最近对话 + 跳过权限确认
+agyx --profile work -y -c          # 指定账号 + 跳过权限（-y 写在 --profile 前也可以）
 AGYX_AUTO=0 agyx                   # 关闭自动选择，启动默认 profile
 agyx --profile personal -p "hi"    # 指定 profile 运行
 agyx --profile work -c             # 恢复最近一次对话
 agyx --profile work -r <id>        # 按 ID 恢复指定对话
 AGYX_PROFILE=work agyx models      # 通过环境变量指定 profile
 
+agyx -h                            # 查看 agyx 帮助（含自动选号与 -y/--yolo 说明）
 agyx doctor                        # 检查安装状态、目录权限与软链
 agyx uninstall                     # 将数据移入废纸篓并卸载 agyx
 ```
 
-选择优先级：前置 `--profile NAME` > `AGYX_PROFILE` > 自动（5 小时额度最多）> 默认 profile。名称需匹配 `[a-z][a-z0-9_-]{0,31}`（`profile`、`doctor`、`uninstall` 为保留字），其余参数原样透传给 `agy`。`agyx profile usage` 跑的是 agy 的 `/usage`。
+选择优先级：前置 `--profile NAME` > `AGYX_PROFILE` > 自动（5 小时额度最多）> 默认 profile。名称需匹配 `[a-z][a-z0-9_-]{0,31}`（`profile`、`doctor`、`uninstall` 为保留字）；前置 `-y` / `--yolo` 会展开为 `agy` 的 `--dangerously-skip-permissions`，其余参数原样透传给 `agy`。`agyx profile usage` 跑的是 agy 的 `/usage`。
+
+### 跳过权限简写（`-y` / `--yolo`）
+
+不改动官方 `agy` 二进制，启动时用前置 `-y` 或 `--yolo` 即可简写 `--dangerously-skip-permissions`：
+
+- `agyx -y`、`agyx -y -c`、`agyx --yolo -c`、`agyx --profile work -y -c`、`agyx -y --profile work -c` 都会在透传给 `agy` 时自动展开为 `--dangerously-skip-permissions`；
+- 如果参数里已经带了 `--dangerously-skip-permissions`，会自动去重；
+- 仅在前置启动参数位置生效，`--` 之后或其他 `agy` 参数之后（如 `agyx -p "-y"`、`agyx -- -y`）原样透传、不误展开；
+- 与管理子命令上的 `-y`（`--yes` 跳过确认，如 `agyx profile remove NAME -y`、`agyx uninstall -y`）互不冲突。
 
 ### 按额度自动选择
 

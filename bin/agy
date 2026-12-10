@@ -26,20 +26,24 @@ agyx_init "$self"
 agyx_gate
 agyx_ensure_entry || die "cannot prepare app entry"
 
-# 1. profile choice: leading --profile flags only
-flag=0 name=''
+# 1. profile choice & agyx launch shorthands: leading flags only
+flag=0 name='' yolo=0
 while [ $# -gt 0 ]; do
   case $1 in
     --profile)
       [ $# -ge 2 ] || usage_err "--profile needs a value"
-      v=$2; shift 2 ;;
-    --profile=*) v=${1#--profile=}; shift ;;
+      [ "$flag" = 0 ] || usage_err "--profile given more than once"
+      [ -n "$2" ] || usage_err "--profile value is empty"
+      flag=1 name=$2; shift 2 ;;
+    --profile=*)
+      v=${1#--profile=}
+      [ "$flag" = 0 ] || usage_err "--profile given more than once"
+      [ -n "$v" ] || usage_err "--profile value is empty"
+      flag=1 name=$v; shift ;;
+    -y|--yolo) yolo=1; shift ;;
     --) shift; break ;;
     *) break ;;
   esac
-  [ "$flag" = 0 ] || usage_err "--profile given more than once"
-  [ -n "$v" ] || usage_err "--profile value is empty"
-  flag=1 name=$v
 done
 if [ "$flag" = 1 ]; then
   agyx_resolve_profile "$name"
@@ -79,6 +83,13 @@ agyx_app_arg "$pdir" || die "cannot resolve profile app directory"
 AGYX_PROFILE=$name AGY_CLI_FORCE_FILE_TOKEN_STORAGE=1
 export AGYX_PROFILE AGY_CLI_FORCE_FILE_TOKEN_STORAGE
 
+if [ "$yolo" = 1 ]; then
+  _has_dsp=0
+  for a in "$@"; do
+    [ "$a" = --dangerously-skip-permissions ] && { _has_dsp=1; break; }
+  done
+  [ "$_has_dsp" = 1 ] || set -- --dangerously-skip-permissions "$@"
+fi
 # 4. check newest native log in <profile>/antigravity-cli/log, then direct exec
 agyx_check_recent_log "$pdir"
 _exec_real=$AGYX_REAL _exec_app=$AGYX_APP_ARG
