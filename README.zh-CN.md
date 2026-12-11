@@ -69,11 +69,11 @@ agyx uninstall                     # 将数据移入废纸篓并卸载 agyx
 
 ### 跳过权限简写（`-y` / `--yolo`）
 
-不改动官方 `agy` 二进制，启动时用前置 `-y` 或 `--yolo` 即可简写 `--dangerously-skip-permissions`：
+不改动官方 `agy` 二进制，启动时在顶层启动参数任意位置传 `-y` 或 `--yolo` 即可简写 `--dangerously-skip-permissions`：
 
-- `agyx -y`、`agyx -y -c`、`agyx --yolo -c`、`agyx --profile work -y -c`、`agyx -y --profile work -c` 都会在透传给 `agy` 时自动展开为 `--dangerously-skip-permissions`；
+- `agyx -y`、`agyx -y -c`、`agyx -c -y`、`agyx --yolo -c`、`agyx --profile work -c -y`、`agyx -y --profile work -c` 都会自动展开为 `--dangerously-skip-permissions`；
 - 如果参数里已经带了 `--dangerously-skip-permissions`，会自动去重；
-- 仅在前置启动参数位置生效，`--` 之后或其他 `agy` 参数之后（如 `agyx -p "-y"`、`agyx -- -y`）原样透传、不误展开；
+- 不会误改带值参数的值（如 `agyx -p "-y"`）、`--` 之后的参数（如 `agyx -- -y`、`agyx -c -- -y`）或子命令参数（如 `agyx mcp ...`）；
 - 与管理子命令上的 `-y`（`--yes` 跳过确认，如 `agyx profile remove NAME -y`、`agyx uninstall -y`）互不冲突。
 
 ### 按额度自动选择

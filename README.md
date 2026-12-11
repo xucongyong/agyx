@@ -69,11 +69,11 @@ Profile precedence: leading `--profile NAME` > `AGYX_PROFILE` > automatic (most 
 
 ### Skip-permissions shorthand (`-y` / `--yolo`)
 
-To avoid typing `--dangerously-skip-permissions` on every launch (without modifying the official `agy` binary), pass leading `-y` or `--yolo`:
+To avoid typing `--dangerously-skip-permissions` on every launch (without modifying the official `agy` binary), pass `-y` or `--yolo` anywhere in top-level `agy` launch flags:
 
-- `agyx -y`, `agyx -y -c`, `agyx --yolo -c`, `agyx --profile work -y -c`, and `agyx -y --profile work -c` all expand to `--dangerously-skip-permissions` before the remaining `agy` arguments;
+- `agyx -y`, `agyx -y -c`, `agyx -c -y`, `agyx --yolo -c`, `agyx --profile work -c -y`, and `agyx -y --profile work -c` all expand to `--dangerously-skip-permissions`;
 - automatically deduplicated if `--dangerously-skip-permissions` is also present;
-- only recognized as a leading launch flag — anything after `--` or another `agy` flag (e.g. `agyx -p "-y"`, `agyx -- -y`) is passed through verbatim;
+- never expands values of value-taking flags (e.g. `agyx -p "-y"`), anything after `--` (e.g. `agyx -- -y`, `agyx -c -- -y`), or subcommand arguments (e.g. `agyx mcp ...`);
 - does not conflict with `-y` (`--yes`) on management commands such as `agyx profile remove NAME -y` or `agyx uninstall -y`.
 
 ### Automatic quota selection

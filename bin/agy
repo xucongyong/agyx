@@ -26,8 +26,8 @@ agyx_init "$self"
 agyx_gate
 agyx_ensure_entry || die "cannot prepare app entry"
 
-# 1. profile choice & agyx launch shorthands: leading flags only
-flag=0 name='' yolo=0
+# 1. profile choice (leading --profile) & -y/--yolo shorthand (anywhere in top-level agy flags)
+flag=0 name='' yolo=0 saw_ddash=0
 while [ $# -gt 0 ]; do
   case $1 in
     --profile)
@@ -41,10 +41,35 @@ while [ $# -gt 0 ]; do
       [ -n "$v" ] || usage_err "--profile value is empty"
       flag=1 name=$v; shift ;;
     -y|--yolo) yolo=1; shift ;;
-    --) shift; break ;;
+    --) saw_ddash=1; shift; break ;;
     *) break ;;
   esac
 done
+if [ "$saw_ddash" = 0 ] && [ $# -gt 0 ]; then
+  case $1 in
+    -*)
+      _n=$# _stop=0 _val=0
+      while [ "$_n" -gt 0 ]; do
+        _a=$1; shift; _n=$((_n - 1))
+        if [ "$_stop" = 1 ]; then
+          set -- "$@" "$_a"
+        elif [ "$_val" = 1 ]; then
+          _val=0
+          set -- "$@" "$_a"
+        else
+          case $_a in
+            -y|--yolo) yolo=1 ;;
+            --) _stop=1; set -- "$@" "$_a" ;;
+            --add-dir|--agent|--conversation|--effort|-i|--prompt-interactive|--input-format|--json-schema|--log-file|--mode|--model|-p|--print|--prompt|--print-timeout|--project|-r|--resume|--settings)
+              _val=1; set -- "$@" "$_a" ;;
+            -*) set -- "$@" "$_a" ;;
+            *) _stop=1; set -- "$@" "$_a" ;;
+          esac
+        fi
+      done
+      ;;
+  esac
+fi
 if [ "$flag" = 1 ]; then
   agyx_resolve_profile "$name"
 else

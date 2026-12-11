@@ -15,8 +15,8 @@ usage="usage: agyx [--profile NAME] [-y|--yolo] [agy args...]   launch agy as a 
        agyx doctor                    check the installation
        agyx uninstall                 remove agyx's data and configuration
        agyx -h | --help | --version   show this help or version
-       -y, --yolo   leading launch flag: shorthand for agy's --dangerously-skip-permissions
-                    (e.g. agyx -y -c, agyx --profile work -y -c; ignored after -- or agy flags)
+       -y, --yolo   shorthand for agy's --dangerously-skip-permissions in top-level launch flags
+                    (e.g. agyx -y -c, agyx -c -y, agyx --profile work -c -y; ignored after -- or subcommands)
        --json   machine-readable output (profile default|current|list|usage|remove|rename, doctor)
        --yes    answer yes to confirmations on management commands (same as AGYX_ASSUME_YES=1)
        exit: 0 ok, 1 error, 2 usage, 3 not set up / no profile, 4 not logged in, 5 needs a human
