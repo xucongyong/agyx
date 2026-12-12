@@ -84,7 +84,9 @@ With no `--profile` and no `AGYX_PROFILE`, `agyx` first runs one `usage --all` q
 - a profile at 0% is skipped (it cannot work right now); if every profile is at 0%, or the query or parse fails, the default profile is used;
 - ties go to the default profile, so repeated launches stay put;
 - `--profile NAME` and `AGYX_PROFILE` always win; `AGYX_AUTO=0` turns the feature off entirely;
-- the launch prints the whole `usage --all` table on stderr, marks the deciding row with `<== Gemini 5h highest`, and ends with `picked NAME (...)`; an explicit `--profile` skips the query entirely;
+- the launch prints the whole `usage --all` table on stderr, marks the deciding row with `<== Gemini 5h highest`, reports any failed/expired profiles with their email and suggested fix (re-login vs. proxy/network check), and ends with `picked NAME (email, ...)`; an explicit `--profile` skips the query entirely;
+- each profile's `/usage` probe times out after 25s by default (`AGYX_USAGE_TIMEOUT=25`, `0` disables) so a hung verification/network error never blocks healthy profiles;
+- interactive terminal launches announce `agyx: using profile NAME (email)` and set the terminal tab/window title so you always know which account triggered a browser sign-in or verification;
 - `agyx profile current` reports the same pick (`"source":"auto"` with `--json`).
 
 ### Agentic IDEs & Multiplexers (Herdr, Zed, JetBrains, T3 Code)

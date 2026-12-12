@@ -477,6 +477,30 @@ agyx_email_file() {
   case $_el in *[[:space:]]*) ;; *) printf '%s' "$_el" ;; esac
 }
 
+# Saved email for profile $1; if missing and logged in, fall back to its newest native log (read-only, never reads token).
+agyx_email_of() {
+  _eo_p=$AGYX_DATA/profiles/$1
+  _eo_e=''
+  if [ -f "$_eo_p/email" ]; then
+    IFS= read -r _eo_e < "$_eo_p/email" || :
+  elif [ -f "$_eo_p/antigravity-cli/antigravity-oauth-token" ] && [ ! -L "$_eo_p/antigravity-cli/antigravity-oauth-token" ]; then
+    _eo_cl=$_eo_p/antigravity-cli/cli.log
+    _eo_log=''
+    if [ -L "$_eo_cl" ] && [ -s "$_eo_cl" ]; then
+      _eo_t=$(readlink "$_eo_cl") || _eo_t=''
+      case $_eo_t in /*) _eo_log=$_eo_t ;; ?*) _eo_log=$_eo_p/antigravity-cli/$_eo_t ;; esac
+    else
+      for _eo_f in "$_eo_p"/antigravity-cli/log/*.log; do
+        [ -s "$_eo_f" ] || continue
+        [ -z "$_eo_log" ] || [ "$_eo_f" -nt "$_eo_log" ] && _eo_log=$_eo_f
+      done
+    fi
+    [ -z "$_eo_log" ] || _eo_e=$(agyx_email_file "$_eo_log")
+  fi
+  case $_eo_e in *[[:space:]]*) _eo_e='' ;; esac
+  printf '%s' "$_eo_e"
+}
+
 # A future agy may ignore AGY_CLI_FORCE_FILE_TOKEN_STORAGE and fall back to keychain-first, mixing accounts.
 agyx_check_storage() {
   case $1 in /*) _storage_log=$1 ;; *) _storage_log=$PWD/$1 ;; esac
@@ -521,15 +545,45 @@ agyx_check_recent_log() {
 # what was queried and which account won; without it the call is silent (agyx profile current).
 agyx_auto_pick() { # $1 = the agyx command, $2 = default profile (tie-break), $3 = report
   [ -x "${1-}" ] || return 0
+  _ap_err=''
   if [ -n "${3-}" ]; then
     _ap_n=0
     for _ap_d in "$AGYX_DATA"/profiles/*/; do [ -d "$_ap_d" ] && _ap_n=$((_ap_n + 1)); done
     echo "agyx: querying quota (usage --all, $_ap_n profiles, about 10s)..." >&2
+    _ap_err=$(mktemp "${TMPDIR:-/tmp}/agyx-auto-err-XXXXXX" 2>/dev/null) || _ap_err=''
   fi
   # Ignore the exit status: a single unreadable profile still leaves usable lines on stdout.
-  _ap_out=$(AGYX_NO_AUTO=1 AGYX_AUTO=0 "$1" profile usage --all </dev/null 2>/dev/null)
+  if [ -n "$_ap_err" ]; then
+    _ap_out=$(AGYX_NO_AUTO=1 AGYX_AUTO=0 "$1" profile usage --all </dev/null 2>"$_ap_err")
+  else
+    _ap_out=$(AGYX_NO_AUTO=1 AGYX_AUTO=0 "$1" profile usage --all </dev/null 2>/dev/null)
+  fi
+  _ap_report_err() {
+    [ -n "$_ap_err" ] && [ -s "$_ap_err" ] || return 0
+    while IFS= read -r _ap_line; do
+      case $_ap_line in
+        'agyx: '*': '*)
+          _ap_rest=${_ap_line#'agyx: '}
+          _ap_fp=${_ap_rest%%: *}
+          agyx_valid_name "$_ap_fp" || continue
+          _ap_msg=${_ap_rest#*: }
+          _ap_fem=$(agyx_email_of "$_ap_fp")
+          _ap_flbl=$_ap_fp${_ap_fem:+ ($_ap_fem)}
+          case $_ap_msg in
+            *proxyconnect*|*'connection refused'*|*'dial tcp'*|*'no such host'*|*'network error'*|*'TLS'*|*'EOF'*)
+              echo "agyx: FAILED $_ap_flbl: $_ap_msg  (check network/proxy)" >&2 ;;
+            *)
+              echo "agyx: FAILED $_ap_flbl: $_ap_msg  -> agyx profile login $_ap_fp" >&2 ;;
+          esac ;;
+      esac
+    done < "$_ap_err"
+  }
   if [ -z "$_ap_out" ]; then
-    [ -z "${3-}" ] || echo "agyx: quota query returned nothing; using the default profile" >&2
+    if [ -n "${3-}" ]; then
+      _ap_report_err
+      echo "agyx: quota query returned nothing; using the default profile" >&2
+    fi
+    [ -z "$_ap_err" ] || rm -f "$_ap_err"
     return 0
   fi
   _ap_pick=$(printf '%s\n' "$_ap_out" | awk -F '\t' -v def="${2-}" '
@@ -549,14 +603,21 @@ agyx_auto_pick() { # $1 = the agyx command, $2 = default profile (tie-break), $3
     # The full table, unchanged, with a marker on the row that decided it.
     printf '%s\n' "$_ap_out" | awk -F '\t' -v pick="$_ap_pick" \
       '{ printf "  %s%s\n", $0, (($1 == pick && $2 == "Gemini Models" && $3 == "Five Hour Limit Remaining") ? "   <== Gemini 5h highest" : "") }' >&2
+    _ap_report_err
     if [ -n "$_ap_pick" ]; then
       _ap_pct=$(printf '%s\n' "$_ap_out" | awk -F '\t' -v p="$_ap_pick" '
         $1 == p && $2 == "Gemini Models" && $3 == "Five Hour Limit Remaining" { v = $4; sub(/%$/, "", v); print v; exit }')
-      echo "agyx: picked $_ap_pick (Gemini 5h ${_ap_pct}%, highest)" >&2
+      _ap_pem=$(agyx_email_of "$_ap_pick")
+      if [ -n "$_ap_pem" ]; then
+        echo "agyx: picked $_ap_pick ($_ap_pem, Gemini 5h ${_ap_pct}%, highest)" >&2
+      else
+        echo "agyx: picked $_ap_pick (Gemini 5h ${_ap_pct}%, highest)" >&2
+      fi
     else
       echo "agyx: no profile has 5-hour quota left; using the default profile" >&2
     fi
   fi
+  [ -z "$_ap_err" ] || rm -f "$_ap_err"
   [ -z "$_ap_pick" ] || printf '%s\n' "$_ap_pick"
 }
 

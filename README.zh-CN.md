@@ -84,7 +84,9 @@ agyx uninstall                     # 将数据移入废纸篓并卸载 agyx
 - 0% 的 profile 直接跳过（开不了工）；全部为 0 或查询/解析失败时，回落到默认 profile；
 - 并列时用默认 profile，避免每次飘；
 - `--profile NAME` 和 `AGYX_PROFILE` 永远优先，`AGYX_AUTO=0` 完全关闭该行为；
-- 启动时先把 `usage --all` 的整张表打到 stderr，并用 `<== Gemini 5h highest` 标出决定性的一行，末尾一行 `picked NAME (...)` 给出结论；不加 `--profile` 才查，加了就跳过；
+- 启动时先把 `usage --all` 的整张表打到 stderr，用 `<== Gemini 5h highest` 标出胜出行，同时列出查询失败/认证过期的账号、对应邮箱与处理建议（区分重登与网络/代理异常），末尾一行 `picked NAME (email, ...)` 给出结论；显式传 `--profile` 会跳过查询；
+- 单账号 `/usage` 探测默认 25 秒超时（`AGYX_USAGE_TIMEOUT=25`，设 `0` 关闭），防止某个卡在验证或代理异常的号拖死所有账号；
+- 交互终端启动时会打印 `agyx: using profile NAME (email)` 并同步设置终端标签页/窗口标题，哪怕 `agy` 全屏清屏后才弹浏览器验证，抬头看标题栏就能一眼认出是哪个号；
 - `agyx profile current` 会按同一规则报告（`--json` 里 `"source":"auto"`）。
 
 ### Agentic IDE 与多路复用器（Herdr、Zed、JetBrains、T3 Code）

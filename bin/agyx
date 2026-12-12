@@ -90,13 +90,8 @@ exists() {
 }
 names() { for d in "$AGYX_DATA"/profiles/*/; do [ -d "$d" ] && basename "$d"; done; }
 dflt() { [ -f "$AGYX_DATA/default" ] && cat "$AGYX_DATA/default"; }
-# Saved email only: never open the token, even for metadata.
-email_of() {
-  e=''
-  [ ! -f "$AGYX_DATA/profiles/$1/email" ] || IFS= read -r e < "$AGYX_DATA/profiles/$1/email"
-  case $e in *[[:space:]]*) e='' ;; esac
-  printf '%s' "$e"
-}
+# Saved email (or newest native log fallback): never open the token, even for metadata.
+email_of() { agyx_email_of "$1"; }
 logged_in() { [ -f "$AGYX_DATA/profiles/$1/$tok" ] && [ ! -L "$AGYX_DATA/profiles/$1/$tok" ]; }
 status() {
   if ! logged_in "$1"; then echo "not logged in"; return 0; fi
@@ -199,6 +194,14 @@ case $cmd in
         if logged_in "$1"; then
           echo "agyx: profile '$1' is already logged in ($(status "$1")). Starting agy in it anyway; sign in again from there only if you want to change the account." >&2
         fi
+        _le=$(email_of "$1")
+        if [ -n "$_le" ]; then
+          echo "agyx: signing into profile '$1' (account: $_le)" >&2
+          [ ! -t 2 ] || printf '\033]0;agyx login: %s (%s)\007' "$1" "$_le" >&2
+        else
+          echo "agyx: signing into profile '$1'" >&2
+          [ ! -t 2 ] || printf '\033]0;agyx login: %s\007' "$1" >&2
+        fi
         login_log=$(mktemp "${TMPDIR:-/tmp}/agyx-login-XXXXXX") || die "cannot create temporary login log"
         trap 'rm -f "$login_log"' EXIT
         trap 'rm -f "$login_log"; exit 143' TERM
@@ -283,9 +286,35 @@ case $cmd in
         trap 'rm -rf "$ut"; exit 130' INT
         trap 'rm -rf "$ut"; exit 143' TERM
         trap 'rm -rf "$ut"; exit 129' HUP
+        _uto=${AGYX_USAGE_TIMEOUT:-25}
+        case $_uto in ''|*[!0-9]*) _uto=25 ;; esac
         for n in $picked; do
           logged_in "$n" || continue
-          (unset AGYX_RUNTIME; "$shim" --profile "$n" -p /usage </dev/null >"$ut/$n.out" 2>"$ut/$n.err"; echo $? >"$ut/$n.rc") &
+          (
+            unset AGYX_RUNTIME
+            if [ "$_uto" -gt 0 ]; then
+              "$shim" --profile "$n" -p /usage </dev/null >"$ut/$n.out" 2>"$ut/$n.err" &
+              _cpid=$!
+              (
+                sleep "$_uto" & _spid=$!
+                trap 'kill "$_spid" 2>/dev/null; exit 0' TERM INT HUP
+                wait "$_spid" 2>/dev/null
+                if kill -0 "$_cpid" 2>/dev/null; then
+                  printf 'timed out after %ss (may need verification/re-login or check proxy)\n' "$_uto" >> "$ut/$n.err"
+                  kill -TERM "$_cpid" 2>/dev/null
+                  sleep 1
+                  kill -KILL "$_cpid" 2>/dev/null
+                fi
+              ) </dev/null >/dev/null 2>&1 &
+              _wpid=$!
+              wait "$_cpid"; _crc=$?
+              kill "$_wpid" 2>/dev/null || :
+              wait "$_wpid" 2>/dev/null || :
+              echo "$_crc" > "$ut/$n.rc"
+            else
+              "$shim" --profile "$n" -p /usage </dev/null >"$ut/$n.out" 2>"$ut/$n.err"; echo $? >"$ut/$n.rc"
+            fi
+          ) &
         done
         wait
         rc=0

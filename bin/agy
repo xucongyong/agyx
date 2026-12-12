@@ -115,11 +115,33 @@ if [ "$yolo" = 1 ]; then
   done
   [ "$_has_dsp" = 1 ] || set -- --dangerously-skip-permissions "$@"
 fi
-# 4. check newest native log in <profile>/antigravity-cli/log, then direct exec
+# 4. check newest native log in <profile>/antigravity-cli/log, announce on TTY, then direct exec
 agyx_check_recent_log "$pdir"
+if [ -t 2 ]; then
+  _is_interactive=1
+  case ${1-} in
+    acp|agent|agents|changelog|conversations|help|install|login|logout|mcp|mic-serve|models|plugin|plugins|remote-control|update|usage)
+      _is_interactive=0 ;;
+  esac
+  if [ "$_is_interactive" = 1 ]; then
+    for a in "$@"; do
+      case $a in
+        --) break ;;
+        -p|-p=*|--print|--print=*|--prompt|--prompt=*|--help|-h|--version)
+          _is_interactive=0; break ;;
+      esac
+    done
+  fi
+  if [ "$_is_interactive" = 1 ]; then
+    _em=$(agyx_email_of "$name")
+    _lbl=$name${_em:+ ($_em)}
+    echo "agyx: using profile $_lbl" >&2
+    printf '\033]0;agyx: %s\007' "$_lbl" >&2
+  fi
+fi
 _exec_real=$AGYX_REAL _exec_app=$AGYX_APP_ARG
 unset AGYX_RUNTIME AGYX_ASSUME_YES AGYX_TTY AGYX_SECURITY AGYX_TRASH_DIR AGYX_LOCK_TRIES AGYX_OS \
-  AGYX_REAL_HOME AGY_PROFILE AGYX_AUTO AGYX_NO_AUTO \
+  AGYX_REAL_HOME AGY_PROFILE AGYX_AUTO AGYX_NO_AUTO AGYX_USAGE_TIMEOUT \
   AGYX_HOME AGYX_DATA AGYX_SHIM AGYX_VERSION AGYX_SHARED_DIRS AGYX_SHARED_FILES \
   AGYX_STABLE AGYX_APP_ARG AGYX_RESOLVED AGYX_REAL \
   AGYX_PROFILE_NAME AGYX_PROFILE_SRC AGYX_ERR_CODE AGYX_ERR_MSG AGYX_ERR_HINT \

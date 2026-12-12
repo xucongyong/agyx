@@ -1191,6 +1191,47 @@ EOF
   printf '#!/bin/sh\ncase " $* " in *" /usage "*) printf "nonsense\\n" ;; *) printf "PROFILE=%%s\\n" "${AGYX_PROFILE-}" ;; esac\n' > "$S/auto-agy"; chmod +x "$S/auto-agy"
   eq auto-parse-fail-falls-back 'PROFILE=one' "$(launch_auto 2>"$S/auto5.err")"
   eq auto-parse-fail-msg 1 "$(grep -c 'quota query returned nothing' "$S/auto5.err")"
+  # Failed profiles report email + actionable hint (re-login vs proxy) and never get silently swallowed.
+  printf 'one@example.com\n' > "$adata/profiles/one/email"
+  mkdir -p "$adata/profiles/two/antigravity-cli/log"
+  printf 'applyAuthResult: email=two-from-log@example.com, authMethod=consumer\n' > "$adata/profiles/two/antigravity-cli/log/cli-1.log"
+  ln -sfn log/cli-1.log "$adata/profiles/two/antigravity-cli/cli.log"
+  eq email-fallback-from-log 'two-from-log@example.com' "$(AGYX_DATA_DIR=$adata AGYX_REAL_AGY=$S/auto-agy "$here/bin/agyx" profile list | awk '$1=="two"{print $2}')"
+  cat > "$S/auto-agy" <<'EOF'
+#!/bin/sh
+case " $* " in
+  *" /usage "*)
+    case ${AGYX_PROFILE-} in
+      one) echo "You are not logged into Antigravity." >&2; exit 1 ;;
+      two) printf 'Gemini Models\tFive Hour Limit Remaining\t85%%\t2026-12-10T20:00:00Z\n' ;;
+      three) echo "proxyconnect tcp: dial tcp 127.0.0.1:29000: connect: connection refused" >&2; exit 1 ;;
+    esac ;;
+  *) printf 'PROFILE=%s\n' "${AGYX_PROFILE-}" ;;
+esac
+EOF
+  chmod +x "$S/auto-agy"
+  out=$(launch_auto 2>"$S/auto6.err")
+  eq auto-skips-failed-picks-healthy 'PROFILE=two' "$out"
+  eq auto-picked-shows-email 1 "$(grep -Fc 'agyx: picked two (two-from-log@example.com, Gemini 5h 85%, highest)' "$S/auto6.err")"
+  eq auto-failed-auth-hint 1 "$(grep -Fc 'agyx: FAILED one (one@example.com): usage failed: You are not logged into Antigravity.  -> agyx profile login one' "$S/auto6.err")"
+  eq auto-failed-proxy-hint 1 "$(grep -Fc 'agyx: FAILED three: usage failed: proxyconnect tcp: dial tcp 127.0.0.1:29000: connect: connection refused  (check network/proxy)' "$S/auto6.err")"
+  # Per-profile usage timeout terminates hung probes cleanly without blocking healthy profiles.
+  cat > "$S/auto-agy" <<'EOF'
+#!/bin/sh
+case " $* " in
+  *" /usage "*)
+    case ${AGYX_PROFILE-} in
+      one) sleep 10 ;;
+      two) printf 'Gemini Models\tFive Hour Limit Remaining\t90%%\t2026-12-10T20:00:00Z\n' ;;
+      three) printf 'Gemini Models\tFive Hour Limit Remaining\t40%%\t2026-12-10T20:00:00Z\n' ;;
+    esac ;;
+  *) printf 'PROFILE=%s\n' "${AGYX_PROFILE-}" ;;
+esac
+EOF
+  chmod +x "$S/auto-agy"
+  out=$(AGYX_USAGE_TIMEOUT=1 agyx_auto profile usage --all --json 2>/dev/null)
+  eq usage-timeout-reports-hung 1 "$(printf '%s' "$out" | grep -c '"profile":"one","ok":false,"error":"timed out after 1s')"
+  eq usage-timeout-keeps-healthy 1 "$(printf '%s' "$out" | grep -c '"profile":"two","ok":true')"
 }
 
 total_pass=0 total_fail=0
