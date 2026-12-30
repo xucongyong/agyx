@@ -1,74 +1,49 @@
 {
  "repo": "xucongyong/agyx",
  "ref": "refs/heads/r1-oidc-probe",
- "run_id": "52757207266",
- "env_has_idtoken_url": true,
+ "run_id": "52757669425",
  "tests": {
-  "gh-navsite": {
-   "aud": "https://privateinference.gg/oidc/key_pWXhUShR2piy9SYz",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_pWXhUShR2piy9SYz",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636665,
-    "head_ref": "",
-    "iat": 1798636365,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "6b27f7ce-716e-4b5c-af49-237fd83a63fb",
-    "nbf": 1798636065,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
+  "gh2-exact": {
+   "aud": "https://privateinference.gg/oidc/key_-y7E9BS0s0wkt3W_",
    "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+   },
+   "get_keys_preview": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    },
    "patch_victim": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    },
    "post_key": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
-   }
-  },
-  "gh-star": {
-   "aud": "https://privateinference.gg/oidc/key_qlDfJuwKJ8KD52CF",
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+   },
+   "post_trust": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+   },
+   "chat": {
+    "status": 402,
+    "body": "{\"x402Version\":2,\"error\":{\"code\":\"no_session\",\"message\":\"Your balance is empty. Top up to start.\"},\"resource\":{\"url\":\"https://privateinference.gg/v1/chat/completions\",\"description\":\"pi session top-up\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"aztec:mainnet\",\"asset\":\"0x30112e52178143b74cf6037d047bbba924f4b0db8aab587a340aacfc6ecb4f38\",\"amount\":\"250000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":600,\"extra\":{\"nonce\":\"nonce_5wQx5eEvFwAbh_Hu\"}},{\"scheme\":\"exact\",\"network\":\"aztec:mainnet\",\"asset\":\"0x1028cce2c0d549fb964df15109650cadc7fbe55e0f7c44dfa04a187c58205388\",\"amount\":\"250000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":600,\"extra\":{\"nonce\":\"nonce_GNahZSN1XkvJG3bh\"}},{\"scheme\":\"exact\",\"network\":\"eip155:1\",\"asset\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"amount\":\"1000000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":1500,\"extra\":{\"nonce\":\"split_tWiLYK6d44IKE4eF\",\"deposit\":\"split\"}},{\"scheme\":\"exact\",\"network\":\"eip155:8453\",\"amount\":\"250000\",\"asset\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"payTo\":\"0x265F718619135b21aBf1a9407512DC45E91FA533\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USD Coin\",\"version\":\"2\"}}]}"
+   },
    "payload": {
     "actor": "xucongyong",
     "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_qlDfJuwKJ8KD52CF",
+    "aud": "https://privateinference.gg/oidc/key_-y7E9BS0s0wkt3W_",
     "base_ref": "",
-    "check_run_id": "163288565541",
+    "check_run_id": "163290122273",
     "event_name": "push",
-    "exp": 1798636667,
+    "exp": 1798636828,
     "head_ref": "",
-    "iat": 1798636367,
+    "iat": 1798636528,
     "iss": "https://token.actions.githubusercontent.com",
     "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "13aedae7-ec9f-436e-bb1b-6e2fbecdac8b",
-    "nbf": 1798636067,
+    "job_workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
+    "jti": "3304ecd3-1a64-4661-811f-9bfe19a67fef",
+    "nbf": 1798636228,
     "ref": "refs/heads/r1-oidc-probe",
     "ref_protected": "false",
     "ref_type": "branch",
@@ -78,41 +53,41 @@
     "repository_owner_id": "22570151",
     "repository_visibility": "public",
     "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
+    "run_id": "52757669425",
+    "run_number": "3",
     "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
+    "sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
     "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
     "workflow": "r1-oidc",
     "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
+    "workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc"
    },
+   "delete_victim": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+   }
+  },
+  "gh2-star": {
+   "aud": "https://privateinference.gg/oidc/key_vgR1-BVxGyKap5O5",
    "get_keys": {
     "status": 401,
     "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
    },
-   "get_keys_with_preview": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
-   }
-  },
-  "gh-mismatch": {
-   "aud": "https://privateinference.gg/oidc/key_2jkhQeFrFDZomoWG",
    "payload": {
     "actor": "xucongyong",
     "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_2jkhQeFrFDZomoWG",
+    "aud": "https://privateinference.gg/oidc/key_vgR1-BVxGyKap5O5",
     "base_ref": "",
-    "check_run_id": "163288565541",
+    "check_run_id": "163290122273",
     "event_name": "push",
-    "exp": 1798636667,
+    "exp": 1798636829,
     "head_ref": "",
-    "iat": 1798636367,
+    "iat": 1798636529,
     "iss": "https://token.actions.githubusercontent.com",
     "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "279fa457-5381-49b2-be86-344d04ad828e",
-    "nbf": 1798636067,
+    "job_workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
+    "jti": "ddc155bb-ea30-44b6-8369-449939ab0d37",
+    "nbf": 1798636229,
     "ref": "refs/heads/r1-oidc-probe",
     "ref_protected": "false",
     "ref_type": "branch",
@@ -122,117 +97,51 @@
     "repository_owner_id": "22570151",
     "repository_visibility": "public",
     "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
+    "run_id": "52757669425",
+    "run_number": "3",
     "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
+    "sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
     "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
     "workflow": "r1-oidc",
     "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
+    "workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc"
+   }
+  },
+  "gh2-ref": {
+   "aud": "https://privateinference.gg/oidc/key_NUr1Qoj1ehNtuu04",
    "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    }
   },
-  "gh-ref": {
-   "aud": "https://privateinference.gg/oidc/key_s767Mhtc_ZEECObO",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_s767Mhtc_ZEECObO",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636668,
-    "head_ref": "",
-    "iat": 1798636368,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "f752c8df-6c69-42d2-bd30-90533e81d97a",
-    "nbf": 1798636068,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
-   }
-  },
-  "gh-refwrong": {
-   "aud": "https://privateinference.gg/oidc/key_EKmvsplpC9Od-GfQ",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_EKmvsplpC9Od-GfQ",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636669,
-    "head_ref": "",
-    "iat": 1798636369,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "2558aeac-331c-44ee-b57d-ae8eb160b415",
-    "nbf": 1798636069,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
+  "gh2-refwrong": {
+   "aud": "https://privateinference.gg/oidc/key_9dHKILfbLYk_zFQc",
    "get_keys": {
     "status": 401,
     "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim ref does not match.\"}}"
    }
   },
-  "gh-env": {
-   "aud": "https://privateinference.gg/oidc/key_HtcInehEMAa29P0r",
+  "gh2-refstar": {
+   "aud": "https://privateinference.gg/oidc/key_ByTX3pEs4XdC5wPj",
+   "get_keys": {
+    "status": 401,
+    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim ref does not match.\"}}"
+   },
    "payload": {
     "actor": "xucongyong",
     "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_HtcInehEMAa29P0r",
+    "aud": "https://privateinference.gg/oidc/key_ByTX3pEs4XdC5wPj",
     "base_ref": "",
-    "check_run_id": "163288565541",
+    "check_run_id": "163290122273",
     "event_name": "push",
-    "exp": 1798636670,
+    "exp": 1798636832,
     "head_ref": "",
-    "iat": 1798636370,
+    "iat": 1798636532,
     "iss": "https://token.actions.githubusercontent.com",
     "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "8257f44d-36fe-4a58-b70b-8bb6f4c4f577",
-    "nbf": 1798636070,
+    "job_workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
+    "jti": "a414d2b2-d02d-4a12-bdb8-61828bd43ff2",
+    "nbf": 1798636232,
     "ref": "refs/heads/r1-oidc-probe",
     "ref_protected": "false",
     "ref_type": "branch",
@@ -242,390 +151,111 @@
     "repository_owner_id": "22570151",
     "repository_visibility": "public",
     "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
+    "run_id": "52757669425",
+    "run_number": "3",
     "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
+    "sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
     "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
     "workflow": "r1-oidc",
     "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
+    "workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc"
    }
   },
-  "gh-limit": {
-   "aud": "https://privateinference.gg/oidc/key_-ybtLjDlKzf8AeLI",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_-ybtLjDlKzf8AeLI",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636671,
-    "head_ref": "",
-    "iat": 1798636371,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "84d64149-0977-4d07-af59-83f16317944e",
-    "nbf": 1798636071,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
+  "gh2-env": {
+   "aud": "https://privateinference.gg/oidc/key_n3ohg2fjjaab6EyQ",
    "get_keys": {
     "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
+    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim environment does not match.\"}}"
+   }
+  },
+  "gh2-repoid": {
+   "aud": "https://privateinference.gg/oidc/key_jx_ccJYGwbjjQV8t",
+   "get_keys": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+   }
+  },
+  "gh2-repoidwrong": {
+   "aud": "https://privateinference.gg/oidc/key_vjZXrqfYP_U2oy_Q",
+   "get_keys": {
+    "status": 401,
+    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository_id does not match.\"}}"
+   }
+  },
+  "gh2-ownerid": {
+   "aud": "https://privateinference.gg/oidc/key_Z1vf4ykLyWO2W207",
+   "get_keys": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+   }
+  },
+  "gh2-limit": {
+   "aud": "https://privateinference.gg/oidc/key_2mOuZ1mJ3U8mpxe1",
+   "get_keys": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    },
    "post_key": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    },
    "patch_victim": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+   },
+   "get_keys_preview": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    },
    "delete_victim": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    }
   },
-  "gh-repoid": {
-   "aud": "https://privateinference.gg/oidc/key_xedlBxLSOockF_x9",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_xedlBxLSOockF_x9",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636672,
-    "head_ref": "",
-    "iat": 1798636372,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "eb8a24b2-215d-4b6a-967f-be71a2a9a43e",
-    "nbf": 1798636072,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
+  "gh2-jobwf": {
+   "aud": "https://privateinference.gg/oidc/key_0IFcXZfskEp14l6E",
+   "get_keys": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+   }
+  },
+  "gh2-jobwfwrong": {
+   "aud": "https://privateinference.gg/oidc/key_M7hksGCdN136Lkdl",
+   "get_keys": {
+    "status": 401,
+    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim job_workflow_ref does not match.\"}}"
+   }
+  },
+  "gh2-case": {
+   "aud": "https://privateinference.gg/oidc/key_qU3m4mL8UVauMtl6",
    "get_keys": {
     "status": 401,
     "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
    }
   },
-  "gh-repoidwrong": {
-   "aud": "https://privateinference.gg/oidc/key_6h4t-ljaFHkEy-0q",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_6h4t-ljaFHkEy-0q",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636672,
-    "head_ref": "",
-    "iat": 1798636372,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "27431436-25f4-43ec-a6d6-18056d7e01aa",
-    "nbf": 1798636072,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
+  "gh2-prefix": {
+   "aud": "https://privateinference.gg/oidc/key_x-ojj517VPCDzaAj",
    "get_keys": {
     "status": 401,
     "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
    }
   },
-  "gh-ownerid": {
-   "aud": "https://privateinference.gg/oidc/key_4GkLDKRSL3kPbc1o",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_4GkLDKRSL3kPbc1o",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636673,
-    "head_ref": "",
-    "iat": 1798636373,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "b7f0c6f8-e8df-4478-8d23-5d7bf9f1462e",
-    "nbf": 1798636073,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
+  "gh2-owneronly": {
+   "aud": "https://privateinference.gg/oidc/key_PmzwG_9JlyB97WM-",
    "get_keys": {
     "status": 401,
     "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
    }
   },
-  "base-url": {
-   "aud": "https://privateinference.gg",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636674,
-    "head_ref": "",
-    "iat": 1798636374,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "63eaa3ec-8889-4053-8f4f-7d9b98c22093",
-    "nbf": 1798636074,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
+  "gh2-exact-exp": {
+   "aud": "https://privateinference.gg/oidc/key_Ivp82a3qkRbxzeKy",
    "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: its audience names no trust at https://privateinference.gg.\"}}"
-   }
-  },
-  "trailing-slash": {
-   "aud": "https://privateinference.gg/oidc/key_pWXhUShR2piy9SYz/",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_pWXhUShR2piy9SYz/",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636675,
-    "head_ref": "",
-    "iat": 1798636375,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "c2c137e6-3c85-4700-a995-baf2faaff28a",
-    "nbf": 1798636075,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    },
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: its audience names no trust at https://privateinference.gg.\"}}"
-   }
-  },
-  "oidc-prefix-only": {
-   "aud": "https://privateinference.gg/oidc/",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636675,
-    "head_ref": "",
-    "iat": 1798636375,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "c76c4246-877c-486b-9de1-d7996cdad939",
-    "nbf": 1798636075,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: its audience names no trust at https://privateinference.gg.\"}}"
-   }
-  },
-  "bare-id": {
-   "aud": "key_pWXhUShR2piy9SYz",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "key_pWXhUShR2piy9SYz",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636676,
-    "head_ref": "",
-    "iat": 1798636376,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "956e054f-bc57-451a-a705-551d4fbbf178",
-    "nbf": 1798636076,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: its audience names no trust at https://privateinference.gg.\"}}"
-   }
-  },
-  "v1-path": {
-   "aud": "https://privateinference.gg/v1/keys",
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/v1/keys",
-    "base_ref": "",
-    "check_run_id": "163288565541",
-    "event_name": "push",
-    "exp": 1798636677,
-    "head_ref": "",
-    "iat": 1798636377,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "jti": "ddc685fc-2219-48e5-b1c9-d41e605d041b",
-    "nbf": 1798636077,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757207266",
-    "run_number": "2",
-    "runner_environment": "github-hosted",
-    "sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "c2c5f5d6da51261623690d0191e9ebaa5769b4b7"
-   },
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: its audience names no trust at https://privateinference.gg.\"}}"
+   "patch_victim_exp": {
+    "status": 403,
+    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
    }
   }
  },
