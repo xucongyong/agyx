@@ -22,4 +22,4 @@ jobs:
           git config user.email "r1-probe@users.noreply.github.com"
           git add r1-result.json
           git commit -m "r1 result" || echo nochange
-          git push || true
+          git push -f || true
