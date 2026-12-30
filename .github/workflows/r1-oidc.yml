@@ -1,4 +1,5 @@
 name: r1-oidc
+# v4: endpoint enforcement matrix + trust expiry test
 on:
   push:
     branches: [ main, r1-oidc-probe ]
@@ -11,6 +12,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: probe
