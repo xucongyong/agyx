@@ -1,263 +1,102 @@
 {
  "repo": "xucongyong/agyx",
  "ref": "refs/heads/r1-oidc-probe",
- "run_id": "52757669425",
+ "run_id": "52758540878",
+ "now_ms": 1798636840873,
  "tests": {
-  "gh2-exact": {
-   "aud": "https://privateinference.gg/oidc/key_-y7E9BS0s0wkt3W_",
-   "get_keys": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "get_keys_preview": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "patch_victim": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "post_key": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "post_trust": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "chat": {
-    "status": 402,
-    "body": "{\"x402Version\":2,\"error\":{\"code\":\"no_session\",\"message\":\"Your balance is empty. Top up to start.\"},\"resource\":{\"url\":\"https://privateinference.gg/v1/chat/completions\",\"description\":\"pi session top-up\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"aztec:mainnet\",\"asset\":\"0x30112e52178143b74cf6037d047bbba924f4b0db8aab587a340aacfc6ecb4f38\",\"amount\":\"250000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":600,\"extra\":{\"nonce\":\"nonce_5wQx5eEvFwAbh_Hu\"}},{\"scheme\":\"exact\",\"network\":\"aztec:mainnet\",\"asset\":\"0x1028cce2c0d549fb964df15109650cadc7fbe55e0f7c44dfa04a187c58205388\",\"amount\":\"250000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":600,\"extra\":{\"nonce\":\"nonce_GNahZSN1XkvJG3bh\"}},{\"scheme\":\"exact\",\"network\":\"eip155:1\",\"asset\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"amount\":\"1000000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":1500,\"extra\":{\"nonce\":\"split_tWiLYK6d44IKE4eF\",\"deposit\":\"split\"}},{\"scheme\":\"exact\",\"network\":\"eip155:8453\",\"amount\":\"250000\",\"asset\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"payTo\":\"0x265F718619135b21aBf1a9407512DC45E91FA533\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USD Coin\",\"version\":\"2\"}}]}"
-   },
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_-y7E9BS0s0wkt3W_",
-    "base_ref": "",
-    "check_run_id": "163290122273",
-    "event_name": "push",
-    "exp": 1798636828,
-    "head_ref": "",
-    "iat": 1798636528,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
-    "jti": "3304ecd3-1a64-4661-811f-9bfe19a67fef",
-    "nbf": 1798636228,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757669425",
-    "run_number": "3",
-    "runner_environment": "github-hosted",
-    "sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc"
-   },
-   "delete_victim": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   }
+  "GET /v1/session": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-star": {
-   "aud": "https://privateinference.gg/oidc/key_vgR1-BVxGyKap5O5",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
-   },
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_vgR1-BVxGyKap5O5",
-    "base_ref": "",
-    "check_run_id": "163290122273",
-    "event_name": "push",
-    "exp": 1798636829,
-    "head_ref": "",
-    "iat": 1798636529,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
-    "jti": "ddc155bb-ea30-44b6-8369-449939ab0d37",
-    "nbf": 1798636229,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757669425",
-    "run_number": "3",
-    "runner_environment": "github-hosted",
-    "sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc"
-   }
+  "GET /v1/requests": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-ref": {
-   "aud": "https://privateinference.gg/oidc/key_NUr1Qoj1ehNtuu04",
-   "get_keys": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   }
+  "GET /v1/requests/x": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-refwrong": {
-   "aud": "https://privateinference.gg/oidc/key_9dHKILfbLYk_zFQc",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim ref does not match.\"}}"
-   }
+  "GET /v1/referrals": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-refstar": {
-   "aud": "https://privateinference.gg/oidc/key_ByTX3pEs4XdC5wPj",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim ref does not match.\"}}"
-   },
-   "payload": {
-    "actor": "xucongyong",
-    "actor_id": "22570151",
-    "aud": "https://privateinference.gg/oidc/key_ByTX3pEs4XdC5wPj",
-    "base_ref": "",
-    "check_run_id": "163290122273",
-    "event_name": "push",
-    "exp": 1798636832,
-    "head_ref": "",
-    "iat": 1798636532,
-    "iss": "https://token.actions.githubusercontent.com",
-    "job_workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "job_workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
-    "jti": "a414d2b2-d02d-4a12-bdb8-61828bd43ff2",
-    "nbf": 1798636232,
-    "ref": "refs/heads/r1-oidc-probe",
-    "ref_protected": "false",
-    "ref_type": "branch",
-    "repository": "xucongyong/agyx",
-    "repository_id": "1491772723",
-    "repository_owner": "xucongyong",
-    "repository_owner_id": "22570151",
-    "repository_visibility": "public",
-    "run_attempt": "1",
-    "run_id": "52757669425",
-    "run_number": "3",
-    "runner_environment": "github-hosted",
-    "sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc",
-    "sub": "repo:xucongyong@22570151/agyx@1491772723:ref:refs/heads/r1-oidc-probe",
-    "workflow": "r1-oidc",
-    "workflow_ref": "xucongyong/agyx/.github/workflows/r1-oidc.yml@refs/heads/r1-oidc-probe",
-    "workflow_sha": "8f9ce061b441c00dbc299ed29d53bd008b218edc"
-   }
+  "GET /v1/access": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-env": {
-   "aud": "https://privateinference.gg/oidc/key_n3ohg2fjjaab6EyQ",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim environment does not match.\"}}"
-   }
+  "GET /v1/deposits/x": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-repoid": {
-   "aud": "https://privateinference.gg/oidc/key_jx_ccJYGwbjjQV8t",
-   "get_keys": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   }
+  "GET /v1/vault-session": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-repoidwrong": {
-   "aud": "https://privateinference.gg/oidc/key_vjZXrqfYP_U2oy_Q",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository_id does not match.\"}}"
-   }
+  "GET /v1/private/attestation": {
+   "status": 200,
+   "body": "{\"model_attestations\":[{\"model_name\":\"z-ai/glm-5.3-flash\",\"signing_address\":\"5a0210f2442c79355784f9de021985429561da5bacc3a4424b01ac52b7e0caff\",\"signing_algo\":\"ed25519\",\"signing_public_key\":\"5a0210f2442c79355784f9de021985429561da5bacc3a4424b01ac52b7e0caff\",\"request_nonce\":\"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\",\"intel_quote\":\"040002008100000000000000939a7233f79c4ca9940a0db3957f0607885546ae4fa8e29eab1554dd93eaeec9000000000b0104000000000000000000000000007bf063280e94fb051f5dd7b1fc59ce9aac42bb961df8d44b709c9b0ff87a7b4df648657ba6d1189589feab1d5a3c9a9d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000e702060000000000e107136c99ae1745ab299e9462927890b7b1c984d5ef53fa5830584ad4246db663fdf96563b913e9e2471906b26f7aae01d7871cce53c04f1ceae14ec277e2c33b83d275ce0ee8158bac3362113d67f19b000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000bc122d143ab768565ba5c3774ff5f03a63c89a4df7c1f5ea38d3bd173409d14f8cbdcc36d40e703cccb996a9d96875"
   },
-  "gh2-ownerid": {
-   "aud": "https://privateinference.gg/oidc/key_Z1vf4ykLyWO2W207",
-   "get_keys": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   }
+  "GET /v1/models": {
+   "status": 200,
+   "body": "{\"object\":\"list\",\"tariff\":\"t2_e488bf9abb09\",\"data\":[{\"id\":\"openai/gpt-6.1-sol\",\"object\":\"model\",\"context_length\":1050000,\"pricing\":{\"standard\":{\"input_usd_per_m\":2.0102,\"output_usd_per_m\":10.051,\"cached_input_usd_per_m\":0.10051,\"cache_write_usd_per_m\":2.51275,\"long_context\":null,\"providers\":[\"cheaperinference\"],\"dearer\":[{\"provider\":\"openrouter\",\"input_usd_per_m\":2.3,\"output_usd_per_m\":11.5}],\"images\":true,\"extras\":{\"web_search\":{\"fee_micros\":8050}}},\"zdr\":{\"input_usd_per_m\":2.277,\"output_usd_per_m\":11.385,\"cached_input_usd_per_m\":0.11385,\"cache_write_usd_per_m\":2.84625,\"long_context\":null,\"providers\":[\"cheaperinference\"],\"dearer\":[{\"provider\":\"openrouter\",\"input_usd_per_m\":2.3,\"output_usd_per_m\":11.5}],\"images\":true,\"extras\":{}},\"private\":null}},{\"id\":\"openai/gpt-6.1-sol-pro\",\"object\":\"model\",\"context_length\":1050000,\"pricing\":{\"standard\":{\"input_usd_per_m\":2.19765,\"output_usd_per_m\":10.98825,\"cached_input_usd_per_m\":0.109883,\"cache_write_usd_per_m\":2.747063,\"long_context\":null,\"providers\":[\"cheaperinference\"],\"dearer\":[{\"provider\":\"openrouter\",\"input_usd_per_m\":2.3,\"output_usd_per_m\":11.5}],\"images\":true,\"extras\":{\"web_search\":{\"fee_micros\":8050}}},\"zdr\":{\"input_usd_per_m\":2.3,\"o"
   },
-  "gh2-limit": {
-   "aud": "https://privateinference.gg/oidc/key_2mOuZ1mJ3U8mpxe1",
-   "get_keys": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "post_key": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "patch_victim": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "get_keys_preview": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "delete_victim": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   }
+  "POST /v1/session/fund": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-jobwf": {
-   "aud": "https://privateinference.gg/oidc/key_0IFcXZfskEp14l6E",
-   "get_keys": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   }
+  "POST /v1/deposits": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-jobwfwrong": {
-   "aud": "https://privateinference.gg/oidc/key_M7hksGCdN136Lkdl",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim job_workflow_ref does not match.\"}}"
-   }
+  "POST /v1/session/close": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-case": {
-   "aud": "https://privateinference.gg/oidc/key_qU3m4mL8UVauMtl6",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
-   }
+  "POST /v1/vault-sessions/coupons": {
+   "status": 400,
+   "body": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"Send the vault's offer.\"}}"
   },
-  "gh2-prefix": {
-   "aud": "https://privateinference.gg/oidc/key_x-ojj517VPCDzaAj",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
-   }
+  "POST /v1/vault-sessions": {
+   "status": 400,
+   "body": "{\"error\":{\"code\":\"invalid_request\",\"message\":\"Send the vault's offer and token_hash, the SHA-256 of your session token.\"}}"
   },
-  "gh2-owneronly": {
-   "aud": "https://privateinference.gg/oidc/key_PmzwG_9JlyB97WM-",
-   "get_keys": {
-    "status": 401,
-    "body": "{\"error\":{\"code\":\"invalid_token\",\"message\":\"This identity token was not accepted: claim repository does not match.\"}}"
-   }
+  "POST /v1/vault-session/key": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   },
-  "gh2-exact-exp": {
-   "aud": "https://privateinference.gg/oidc/key_Ivp82a3qkRbxzeKy",
-   "get_keys": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   },
-   "patch_victim_exp": {
-    "status": 403,
-    "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
-   }
+  "POST /v1/chat/completions": {
+   "status": 402,
+   "body": "{\"x402Version\":2,\"error\":{\"code\":\"no_session\",\"message\":\"Your balance is empty. Top up to start.\"},\"resource\":{\"url\":\"https://privateinference.gg/v1/chat/completions\",\"description\":\"pi session top-up\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"aztec:mainnet\",\"asset\":\"0x30112e52178143b74cf6037d047bbba924f4b0db8aab587a340aacfc6ecb4f38\",\"amount\":\"250000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":600,\"extra\":{\"nonce\":\"nonce_hcTv9y0M12GTC6MD\"}},{\"scheme\":\"exact\",\"network\":\"aztec:mainnet\",\"asset\":\"0x1028cce2c0d549fb964df15109650cadc7fbe55e0f7c44dfa04a187c58205388\",\"amount\":\"250000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":600,\"extra\":{\"nonce\":\"nonce_mz27kIiLzYPnpKHO\"}},{\"scheme\":\"exact\",\"network\":\"eip155:1\",\"asset\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"amount\":\"1000000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":1500,\"extra\":{\"nonce\":\"split_1YBIimueV4DapJe0\",\"deposit\":\"split\"}},{\"scheme\":\"exact\",\"network\":\"eip155:8453\",\"amount\":\"250000\",\"asset\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\""
+  },
+  "POST /v1/responses": {
+   "status": 402,
+   "body": "{\"x402Version\":2,\"error\":{\"code\":\"no_session\",\"message\":\"Your balance is empty. Top up to start.\"},\"resource\":{\"url\":\"https://privateinference.gg/v1/responses\",\"description\":\"pi session top-up\",\"mimeType\":\"application/json\"},\"accepts\":[{\"scheme\":\"exact\",\"network\":\"aztec:mainnet\",\"asset\":\"0x30112e52178143b74cf6037d047bbba924f4b0db8aab587a340aacfc6ecb4f38\",\"amount\":\"250000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":600,\"extra\":{\"nonce\":\"nonce_Lu8FBHd_mRBptGoR\"}},{\"scheme\":\"exact\",\"network\":\"aztec:mainnet\",\"asset\":\"0x1028cce2c0d549fb964df15109650cadc7fbe55e0f7c44dfa04a187c58205388\",\"amount\":\"250000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":600,\"extra\":{\"nonce\":\"nonce_j1sXnqxu9vXofqUE\"}},{\"scheme\":\"exact\",\"network\":\"eip155:1\",\"asset\":\"0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48\",\"amount\":\"1000000\",\"payTo\":\"0x13472af301c760d69d72517466a0b9da8cde94084780d0d9c14dac81d4df07ea\",\"maxTimeoutSeconds\":1500,\"extra\":{\"nonce\":\"split_a2_7WR_ZdVTS_AhJ\",\"deposit\":\"split\"}},{\"scheme\":\"exact\",\"network\":\"eip155:8453\",\"amount\":\"250000\",\"asset\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"payTo\":"
+  },
+  "PATCH /v1/keys/key_2mOuZ1mJ3U8mpxe1": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+  },
+  "GET /v1/referrals +preview": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
   }
  },
- "errors": []
+ "errors": [],
+ "exp_test": {
+  "at_start_ms": 1798636856023,
+  "trust_expires_ms": 1798637078360,
+  "before": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+  },
+  "after_ms": 1798637090360,
+  "after": {
+   "status": 403,
+   "body": "{\"error\":{\"code\":\"not_for_workloads\",\"message\":\"A trusted workload can call the models, not manage the account.\"}}"
+  },
+  "after_chat": {
+   "status": 401,
+   "body": "{\"error\":{\"code\":\"key_expired\",\"message\":\"This API key expired on Dec 30, 2026. Create a new one in API keys.\"}}"
+  }
+ }
 }
